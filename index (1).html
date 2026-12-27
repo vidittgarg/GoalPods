@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goal Pods prototype</title>
+<meta name="claude:search" content="A clickable mobile app prototype for Goal Pods, a goal-based saving feature for first-time earners. You walk from setting a goal in a Hinglish chat, to picking a route, to a pod home, to approving an AI Decision Card after a market fall. It looks like a phone app in a frame, in charcoal, teal and coral, with a demo panel to try five shocks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1F2937;--ink2:#4B5563;--mute:#9CA3AF;--line:#E5E7EB;--bg:#F7F8FA;--teal:#0F9D8A;--tt:#E6F6F3;--td:#0B7A6B;--coral:#F26B5B;--ct:#FDECEA;--amber:#F5A623;--at:#FEF4E2;--navy:#1E3A5F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E5E7EB;color:var(--ink);font:15px/22px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{text-align:center;font-size:12px;color:#6B7280;padding:10px 12px}
+.stage{display:flex;justify-content:center;align-items:flex-start;gap:28px;padding:8px 16px 40px}
+.phone{position:relative;width:390px;height:844px;border:10px solid #111827;border-radius:44px;background:var(--bg);overflow:hidden;flex:none;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:28px;background:#111827;border-radius:0 0 16px 16px;z-index:9}
+.sb{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font-size:14px;font-weight:600}
+.sb i{font-style:normal;letter-spacing:2px;font-size:11px}
+#app{position:absolute;top:44px;left:0;right:0;bottom:0;display:flex;flex-direction:column}
+.scr{flex:1;overflow-y:auto;padding:0 20px 16px;animation:in .25s ease-out}
+.scr.back{animation:inb .25s ease-out}
+@keyframes in{from{transform:translateX(40px);opacity:0}}@keyframes inb{from{transform:translateX(-40px);opacity:0}}
+.foot{padding:12px 20px 20px;background:var(--bg);border-top:1px solid var(--line);display:grid;gap:10px}
+.bar{display:flex;align-items:center;gap:10px;height:52px;position:sticky;top:0;background:var(--bg);z-index:2;margin:0 -20px 4px;padding:0 20px}
+.bar h2{flex:1;margin:0}.ico{width:40px;height:40px;display:grid;place-items:center;border-radius:20px;margin-left:-10px}
+h1{font-size:24px;line-height:32px;font-weight:700;margin:0}h2{font-size:18px;line-height:26px;font-weight:600;margin:0}
+.sm{font-size:13px;line-height:18px;color:var(--ink2)}.cap{font-size:11px;line-height:16px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.big{font-size:32px;line-height:38px;font-weight:700}.mute{color:var(--mute)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);margin-top:12px}
+.btn{height:52px;border-radius:14px;font-size:16px;font-weight:600;width:100%;transition:transform .1s}.btn:active{transform:scale(.98)}
+.pri{background:var(--teal);color:#fff}.pri:active{background:var(--td)}.sec{background:#fff;border:1.5px solid var(--ink);color:var(--ink)}
+.ghost{color:var(--teal);font-size:15px;font-weight:600;height:44px}
+.chip{height:36px;border-radius:18px;padding:0 14px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:500}
+.chip.on{background:var(--tt);border-color:var(--teal);color:var(--td)}
+.pill{display:inline-flex;align-items:center;height:24px;border-radius:12px;padding:0 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.ok{background:var(--tt);color:var(--td)}.best{background:var(--teal);color:#fff}.short{background:var(--ct);color:var(--coral)}.amb{background:var(--at);color:#B7791F}
+.row{display:flex;align-items:center;gap:10px}.sp{justify-content:space-between}
+.mix{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:10px 0 8px;background:var(--line)}.mix b{display:block;transition:width .4s}
+.lg{display:flex;gap:14px;flex-wrap:wrap}.lg span{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:6px}.lg span:before{content:"";width:8px;height:8px;border-radius:4px;background:var(--c)}
+.disc{font-size:13px;line-height:18px;color:var(--mute);text-align:center;margin-top:12px}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.toast{position:absolute;left:20px;right:20px;bottom:110px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;text-align:center;z-index:20;animation:fd .2s}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.ov{position:absolute;inset:0;background:rgba(17,24,39,.45);z-index:15;display:flex;align-items:flex-end;animation:fd .2s}
+.sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:10px 20px 24px;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(100%)}}
+.hand{width:36px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 14px}
+.banner{position:absolute;top:0;left:0;right:0;background:var(--coral);color:#fff;font-weight:600;text-align:center;padding:14px;z-index:12;animation:dn .3s}
+@keyframes dn{from{transform:translateY(-100%)}}
+</style>
+<div class="top">Concept prototype · Goal Pods · Team Cottage Cheese, IIM Shillong · Not a real product, sample numbers only</div>
+<div class="stage">
+ <div class="phone" id="phone"><div class="notch"></div><div class="sb"><span>9:41</span><i>▂▄▆ ◔ ▮</i></div><div id="app"></div></div>
+ <div id="demo"></div>
+</div>
+
+<style>
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;padding:6px 0}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:86%;animation:fd .25s}
+.msg .av{width:28px;height:28px;border-radius:14px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.b{border-radius:18px;padding:12px 14px}.ai .b{background:var(--navy);color:#fff;border-bottom-left-radius:6px}
+.me{align-self:flex-end}.me .b{background:#fff;border:1px solid var(--line);border-bottom-right-radius:6px}
+.src{font-size:11px;color:var(--mute);margin:-4px 0 0 36px}
+.dots{display:flex;gap:4px;padding:16px 14px}.dots i{width:6px;height:6px;border-radius:3px;background:#fff;animation:bo 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bo{50%{transform:translateY(-4px);opacity:.5}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-left:36px}
+.inp{display:flex;gap:10px;align-items:center}.field{flex:1;height:48px;border-radius:24px;border:1px solid var(--line);background:#fff;padding:0 16px;display:flex;align-items:center;color:var(--mute);font-size:15px;overflow:hidden;white-space:nowrap}
+.mic{width:44px;height:44px;border-radius:22px;background:var(--teal);color:#fff;display:grid;place-items:center;position:relative}
+.mic.on:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--teal);animation:pu 1s infinite}
+@keyframes pu{to{transform:scale(1.4);opacity:0}}
+/* routes */
+.route{position:relative;text-align:left;width:100%;display:block}.route.sel{border:2px solid var(--teal);padding:15px}
+.chk{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:11px;border:1.5px solid var(--line)}.sel .chk{background:var(--teal);border-color:var(--teal)}
+.sel .chk:after{content:"";position:absolute;left:7px;top:3px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+/* home */
+.feat{background:#1F2937;border-radius:20px;padding:20px;margin-top:12px;color:#fff}
+.mini{display:flex;gap:8px;margin:14px 0 16px}.tile{background:#374151;color:#fff;border-radius:10px;padding:0 14px;height:36px;font-size:13px}.tile:hover{background:#4B5563}
+.nav{display:flex;justify-content:space-around;height:64px;align-items:center;border-top:1px solid var(--line);background:#fff}
+.nav button{display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);gap:2px;min-width:56px;min-height:44px;justify-content:center}.nav .on{color:var(--teal)}
+/* ring + glide */
+.ring{width:120px;height:120px;position:relative;flex:none}.ring svg{transform:rotate(-90deg)}.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.glide{display:flex;justify-content:space-between;position:relative;margin:16px 4px 4px}.glide:before{content:"";position:absolute;top:7px;left:8px;right:8px;height:2px;background:var(--line)}
+.gn{position:relative;text-align:center;font-size:11px;line-height:14px;color:var(--ink2);width:60px}.gn b{display:block;width:16px;height:16px;border-radius:8px;margin:0 auto 6px;border:2px solid var(--teal);background:#fff}.gn.f b{background:var(--teal)}
+.here{position:absolute;top:-2px;width:20px;height:20px;border-radius:10px;background:var(--coral);border:3px solid #fff;box-shadow:0 0 0 1px var(--coral)}
+.here span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--coral);font-weight:600;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:5px;background:var(--teal);flex:none}
+/* decision */
+.alert{border-radius:16px;padding:14px 16px;display:flex;gap:10px;align-items:center;margin-top:4px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tiles .card{margin-top:12px}
+ul.s{margin:8px 0 0;padding-left:18px}ul.s li{margin-bottom:6px}
+.half{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.done{width:72px;height:72px;border-radius:36px;background:var(--teal);display:grid;place-items:center;margin:28px auto 14px;animation:pop .4s}
+@keyframes pop{from{transform:scale(.3)}}
+.mo{width:36px;height:36px;border-radius:18px;background:var(--tt);color:var(--td);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none}
+/* demo panel */
+.fab{position:fixed;right:24px;bottom:24px;width:48px;height:48px;border-radius:24px;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:30;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.panel{width:300px;background:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.1);margin-top:40px}
+.panel h3{margin:0 0 4px;font-size:16px}.panel .g{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.panel .chip{font-size:13px;height:34px;padding:0 12px}
+@media(max-width:760px){.stage{padding:0;display:block}.phone{width:100%;height:calc(100vh - 34px);height:calc(100dvh - 34px);border:0;border-radius:0;box-shadow:none}.notch{display:none}
+ .top{font-size:10px;padding:6px 8px;background:#F3F4F6}.panel{position:fixed;left:0;right:0;bottom:0;width:auto;margin:0;border-radius:24px 24px 0 0;z-index:40;max-height:70vh;overflow:auto}
+ .fab{top:44px;bottom:auto;right:10px;width:36px;height:36px;opacity:.85}}
+</style>
+
+<script>
+{
+const I={back:'<path d="M15 18l-6-6 6-6"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0014 0M12 17v5"/>',down:'<path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',warn:'<path d="M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',check:'<path d="M20 6L9 17l-5-5"/>',flask:'<path d="M9 3h6M10 3v6L4 20a1 1 0 001 1h14a1 1 0 001-1L14 9V3"/>',home:'<path d="M3 10l9-7 9 7v10a1 1 0 01-1 1H4a1 1 0 01-1-1z"/>',pie:'<path d="M21 12A9 9 0 1112 3v9z"/>',bars:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',up:'<path d="M2 17l8.5-8.5 5 5L22 7"/>'};
+const ic=(n,c='')=>`<svg class="i" viewBox="0 0 24 24" style="${c}">${I[n]}</svg>`;
+const app=document.getElementById('app'),phone=document.getElementById('phone'),demo=document.getElementById('demo');
+const SHOCKS={
+ dip:{h:'Market 15% gira',sub:'Month 18 · Bike pod',tone:'c',a:['ASAR','−₹1,591','on your pod value'],b:['BINA BADLAV','₹738 kam','at month 24'],sug:['Bechna nahi. Equity 3 mahine mein debt mein.','+₹125 har mahine, 6 mahine tak.'],sip:['₹3,400','₹3,525'],m24:'₹1,32,323',vs:'+₹23 vs target',sipAfter:3525,mixAfter:[100,0]},
+ rally:{h:'Equity 25% upar',sub:'Month 12 · Bike pod',tone:'t',a:['IF NOTHING CHANGES','+₹2,525','at market risk'],b:['MONTH 24','₹1,34,656','with the engine'],sug:['Bike ka paisa ab pakka. Safe kar dein?','Equity to 0%, gains locked in debt.'],sip:['₹3,400','no change'],m24:'₹1,34,656',vs:'+₹2,356 vs target',sipAfter:3400,mixAfter:[100,0]},
+ infl:{h:'Bike 10% mehngi',sub:'Year 1 · Bike pod',tone:'c',a:['IF NOTHING CHANGES','−₹5,189','vs new price'],b:['MONTH 24','₹1,38,677','with the engine'],sug:['Bike mehngi hui. ₹425 extra se time pe.','+₹425 a month from month 13.'],sip:['₹3,400','₹3,825 from M13'],m24:'₹1,38,677',vs:'+₹77 vs new target',sipAfter:3825,mixAfter:[90,10]},
+ rate:{h:'Repo 0.5% kam',sub:'Month 6 · Bike pod',tone:'t',a:['IF NOTHING CHANGES','+₹457','still above target'],b:['MONTH 24','₹1,32,757','no action needed'],sug:['Plan time pe hai, kuch karna nahi.'],sip:['₹3,400','no change'],m24:'₹1,32,757',vs:'+₹457 vs target',info:true},
+ job:{h:'Naukri gayi',sub:'Months 13–14 · Bike pod',tone:'c',a:['IF NOTHING CHANGES','−₹6,115','if he skips'],b:['MONTH 24','₹1,32,344','with the engine'],sug:['SIP rokte hain. Naukri ke baad ₹600 extra.','Paused 2 months, no penalty.'],sip:['₹3,400','paused, then ₹4,000 from M15'],m24:'₹1,32,344',vs:'+₹44 vs target',sipAfter:4000,mixAfter:[90,10]}};
+const fresh=()=>({scr:0,hist:[],chat:0,amt:null,ef:null,route:0,month:12,sip:3400,mix:[90,10],waiting:false,shock:'dip',lang:'Hinglish',comfort:'Ask first',log:[['M12','Now · on track','64% funded, Watchtower all quiet'],['M7','Equity cap 20% → 10%','You approved. Glide path step.'],['M1','Pod created','₹3,400 a month. Day 1: ₹32,000 debt + ₹8,000 equity.']],approved:false,undoEnd:0,panel:innerWidth>760});
+let S=fresh(),dir='',timers=[];
+const clear=()=>{timers.forEach(clearTimeout);timers=[]},later=(f,ms)=>timers.push(setTimeout(f,ms));
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+function go(n,back){if(!back)S.hist.push(S.scr);S.scr=n;dir=back?'back':'';clear();if(n==1)startChat();draw()}
+function back(){if(S.hist.length)go(S.hist.pop(),1)}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;phone.appendChild(d);setTimeout(()=>d.remove(),2500)}
+function sheet(h){close();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="sheet"><div class="hand"></div>${h}</div>`;o.onclick=e=>{if(e.target===o)close()};phone.appendChild(o)}
+function close(){document.getElementById('ov')?.remove()}
+const bar=(t,right='',x)=>`<div class="bar"><button class="ico" data-a="${x?'x':'back'}" aria-label="${x?'Close':'Back'}">${ic(x?'x':'back')}</button><h2>${t}</h2>${right}</div>`;
+const mixb=(d,e,l=0,note='')=>`<div class="mix"><b style="width:${d}%;background:var(--teal)"></b><b style="width:${e}%;background:var(--coral)"></b><b style="width:${l}%;background:var(--amber)"></b></div><div class="lg"><span style="--c:var(--teal)">Debt ${d}%</span><span style="--c:var(--coral)">Equity ${e}%</span>${note?`<span style="--c:transparent;padding-left:0">${note}</span>`:''}</div>`;
+
+/* ---------- screens ---------- */
+const V={};
+const NAVS=[[0,'home','Home'],[6,'pie','Mutual Funds'],[7,'bars','Stocks'],[8,'target','Goals'],[9,'user','Profile']];
+const nav=cur=>`<div class="nav">${NAVS.map(n=>`<button class="${n[0]==cur?'on':''}" data-tab="${n[0]}" aria-label="${n[2]}">${ic(n[1])}${n[2]}</button>`).join('')}</div>`;
+const head=t=>`<div class="row sp" style="height:56px"><h2>${t}</h2><div style="width:36px;height:36px;border-radius:18px;background:var(--tt);color:var(--td);display:grid;place-items:center;font-weight:700">A</div></div>`;
+V[0]=()=>`<div class="scr ${dir}"><div class="row sp" style="height:56px"><h2>Hi Aarav 👋</h2><div style="width:36px;height:36px;border-radius:18px;background:var(--tt);color:var(--td);display:grid;place-items:center;font-weight:700">A</div></div>
+ <div class="card" style="margin-top:4px"><div class="cap">Your investments</div><div class="big">₹40,000</div><div class="sm">Savings ready to invest</div></div>
+ <div class="feat"><div class="cap" style="color:var(--amber)">New</div><h1 style="color:#fff">Goal Pods</h1><div style="color:#D1D5DB">Har goal ka apna pod. Date par paisa ready.</div>
+ <div class="mini">${["Bike","Trip","Laptop"].map(x=>`<button class="tile" data-go="1">${x}</button>`).join("")}</div><button class="btn pri" data-go="1">Start a Goal Pod</button></div>
+ <button class="card" style="width:100%;text-align:left" data-tab="6"><div class="row sp"><div><div class="cap">Monthly SIP</div><div style="font-weight:600">₹3,000 · mutual funds</div></div><span class="pill amb">No goal linked</span></div></button></div>
+ ${nav(0)}`;
+
+const msgs=[];
+function startChat(){if(S.chat)return;msgs.length=0;S.chat=1;step(0)}
+function ai(html,src,next,wait=800){msgs.push({t:'dots'});draw();later(()=>{msgs.pop();msgs.push({t:'ai',html,src});draw();next&&next()},wait)}
+function me(t){msgs.push({t:'me',html:t});draw()}
+function step(n){
+ if(n==0)ai('Namaste Aarav! Kis cheez ke liye bachat karni hai? Bolo ya likho.',0,()=>later(()=>{me('Bike lena hai, 2 saal mein, 1.2 lakh ki');step(1)},1000));
+ if(n==1)ai('2 saal baad yeh bike lagbhag <b>₹1,32,300</b> ki hogi (5% saalana mehngai). Har mahine kitna daal sakte ho?','Price trend: bike prices, last 5 years (sample)',()=>{msgs.push({t:'chips',k:'amt',o:['₹2,500','₹3,000','₹3,500','Other']});draw()});
+ if(n==2)ai('Aapke ₹40,000 bhi lagaun? Emergency fund alag hai na?',0,()=>{msgs.push({t:'chips',k:'ef',o:['Haan, alag hai','Nahi, abhi nahi']});draw()});
+}
+function pick(k,v){const i=msgs.findIndex(m=>m.t=='chips'&&m.k==k);if(i<0)return;msgs.splice(i,1);me(v);S[k]=v;
+ if(k=='amt')step(2);
+ else ai(v.startsWith('Haan')?'Badhiya. Aapke routes ready hain.':'Theek hai. Pehle emergency fund, phir pod. Abhi sirf monthly se plan banate hain.',0,()=>later(()=>go(2),1000));}
+V[1]=()=>`<div class="scr ${dir}" id="chatbox">${bar('New Goal Pod','<span class="cap">Step 1 of 3</span>')}<div class="chat">${msgs.map(m=>
+ m.t=='dots'?`<div class="msg ai"><div class="av">AI</div><div class="b dots"><i></i><i></i><i></i></div></div>`:
+ m.t=='ai'?`<div class="msg ai"><div class="av">AI</div><div class="b">${m.html}</div></div>${m.src?`<div class="src">${m.src}</div>`:''}`:
+ m.t=='me'?`<div class="msg me"><div class="b">${m.html}</div></div>`:
+ `<div class="chips">${m.o.map(o=>`<button class="chip" data-pick="${m.k}|${o}">${o}</button>`).join('')}</div>`).join('')}</div></div>
+ <div class="foot"><div class="inp"><div class="field" id="fld">Type or speak…</div><button class="mic" data-a="mic" aria-label="Speak">${ic('mic')}</button></div></div>`;
+
+const R=[['₹3,400 a month','Mostly debt. On time.',1],['₹3,000, bike in 27 months','Same mix, 3 months later'],['₹3,000, ₹1.2L variant','Cheaper model, on time']];
+V[2]=()=>`<div class="scr ${dir}">${bar('Bike pod','<span class="cap">Step 2 of 3</span>')}
+ <div class="alert" style="background:var(--ct)"><span style="color:var(--coral)">${ic('down')}</span><div style="flex:1">₹3,000 a month reaches <b>₹1,22,707</b></div><span class="pill short">₹9,593 short</span></div>
+ <div class="cap" style="margin-top:18px">Pick a route</div>
+ ${R.map((r,i)=>`<button class="card route ${S.route==i?'sel':''}" data-route="${i}" aria-pressed="${S.route==i}"><span class="chk"></span>${r[2]?'<span class="pill best">Best fit</span>':''}<div style="font-weight:600;font-size:16px;margin-top:${r[2]?8:0}px">${r[0]}</div><div class="row sp" style="padding-right:30px"><span class="sm">${r[1]}</span>${r[2]?'<span style="color:var(--teal);font-size:13px;font-weight:600">On time ✓</span>':''}</div></button>`).join('')}
+ <div class="card"><div style="font-weight:600">Mix today</div>${mixb(80,20)}<div class="sm" style="margin-top:8px">Day 1: ₹32,000 debt + ₹8,000 equity</div></div>
+ <div class="row sm" style="margin-top:12px">${ic('info','width:16px;height:16px')}All-equity is not offered for goals under 3 years.</div>
+ <div class="disc">General guidance, not personal advice.</div></div>
+ <div class="foot"><button class="btn pri" data-a="start">Start this plan</button></div>`;
+
+V[3]=()=>{const m=S.month,pct=64,val='₹85,173',C=2*Math.PI*54;
+ return `<div class="scr ${dir}">${bar('Bike pod',`<span class="pill ok">Month ${m} of 24</span>`)}
+ <div class="card row" style="gap:16px;margin-top:4px"><div class="ring"><svg width="120" height="120"><circle cx="60" cy="60" r="54" stroke="#E5E7EB" stroke-width="12" fill="none"/><circle cx="60" cy="60" r="54" stroke="#0F9D8A" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}"/></svg><div><div class="big" style="font-size:26px;line-height:30px">${pct}%</div><div class="sm">funded</div></div></div>
+ <div><div class="big" style="font-size:26px">${val}</div><div class="sm">of ₹1,32,300</div><div style="margin-top:8px"><span class="pill ok">On track ✓</span></div></div></div>
+ <div class="card"><div style="font-weight:600">Mix today</div>${mixb(S.mix[0],S.mix[1],0,S.mix[1]==0?'moving to debt':'')}</div>
+ <div class="card"><div style="font-weight:600">Glide path</div><div class="glide">
+  ${[['Start','20% equity',1],['M7','10%',1],['M19','0%',m>=19],['M23','liquid',0]].map(g=>`<div class="gn ${g[2]?'f':''}"><b></b>${g[0]}<br>${g[1]}</div>`).join('')}
+  <div class="here" style="left:calc(47% - 10px)"><span>You are here</span></div></div></div>
+ <button class="card row" style="width:100%;text-align:left" ${S.waiting?'data-go="4"':'data-a="watch"'}><span class="dot" style="background:${S.waiting?'var(--amber)':'var(--teal)'}"></span><div><div style="font-weight:600">Watchtower: ${S.waiting?'1 card waiting':'All quiet'}</div><div class="sm">Watching market, prices, RBI rate and your fund's credit.</div></div></button>
+ <div class="card"><div class="cap">Next step</div><div>Month 19: equity to 0%. We ask first.</div></div>
+ <div class="card row sp"><div><div class="cap">SIP</div><div style="font-weight:600">${inr(S.sip)} / month · next on 5 Jan</div></div><button class="ghost" data-a="pause">Pause</button></div>
+ <button class="ghost" style="width:100%" data-go="10">Pod history</button></div>
+ <div class="foot"><button class="btn sec" data-shock="dip">Simulate: Market falls 15% (month 18)</button></div>`};
+
+V[4]=()=>{const k=SHOCKS[S.shock],tc=k.tone=='c'?'var(--ct)':'var(--tt)',col=k.tone=='c'?'var(--coral)':'var(--teal)',aCol=k.a[1].startsWith('−')?'var(--coral)':'var(--teal)';
+ return `<div class="scr ${dir}">${bar(k.sub,'',1)}
+ <div class="alert" style="background:${tc}"><span style="color:${col}">${ic(k.tone=='c'?'warn':'up')}</span><h2>${k.h}</h2></div>
+ ${k.info?'<div class="alert" style="background:var(--tt);margin-top:10px;font-size:14px">One-line update, no action needed.</div>':''}
+ <div class="tiles"><div class="card"><div class="cap">${k.a[0]}</div><div class="big" style="font-size:22px;white-space:nowrap;color:${aCol}">${k.a[1]}</div><div class="sm">${k.a[2]}</div></div>
+ <div class="card"><div class="cap">${k.b[0]}</div><div class="big" style="font-size:22px;white-space:nowrap;color:${k.b[1].includes('kam')?'var(--coral)':'var(--ink)'}">${k.b[1]}</div><div class="sm">${k.b[2]}</div></div></div>
+ <div class="card"><div class="cap">Sujhav</div><ul class="s">${k.sug.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><div class="cap">Naya anumaan · month 24</div><div class="row" style="flex-wrap:wrap"><span class="big" style="color:var(--teal)">${k.m24}</span><span class="pill ok">On track ✓</span></div><div class="sm">${k.vs}</div></div>
+ <div class="card row sp"><span style="font-weight:600">SIP</span><span>${k.sip[0]} <span class="mute">→</span> <b style="color:var(--teal);font-weight:600">${k.sip[1]}</b></span></div>
+ <div class="disc">General guidance, not personal advice. Undo within 24 hours.</div></div>
+ <div class="foot">${k.info?'<button class="btn pri" data-a="ok">OK</button>':'<button class="btn pri" data-a="approve">Approve</button><div class="half"><button class="btn sec" data-a="notnow">Not now</button><button class="btn sec" data-a="why">Why?</button></div>'}</div>`};
+
+V[5]=()=>`<div class="scr ${dir}" style="text-align:center"><div class="done">${ic('check','width:36px;height:36px;color:#fff;stroke-width:3')}</div><h1>Approved</h1>
+ <div style="margin-top:10px"><span class="pill amb" id="cd" style="height:28px;font-size:13px">Undo · 23:59 left</span></div>
+ <div class="card" style="text-align:left"><div class="cap">What happens now</div>${[['M19','₹3,000 to debt'],['M20','₹3,000 to debt'],['M21','Rest to debt']].map(r=>`<div class="row" style="margin-top:12px"><span class="mo">${r[0]}</span>${r[1]}</div>`).join('')}</div>
+ <div class="card" style="text-align:left"><div class="cap">Next step</div>Month 19: equity to 0%. We ask first.</div>
+ <div class="sm" style="margin-top:14px;color:var(--mute)">Saved to your pod history. You can ask “why?” any time.</div>
+ <div class="disc">General guidance, not personal advice.</div></div>
+ <div class="foot"><button class="btn pri" data-a="topod">Back to pod</button><button class="ghost" data-a="undo">Undo</button></div>`;
+
+V[6]=()=>`<div class="scr ${dir}">${head('Mutual Funds')}
+ <div class="card" style="margin-top:4px"><div class="cap">Running SIP</div><div class="row sp"><div><div style="font-weight:600;font-size:16px">₹3,000 / month</div><div class="sm">Started with first salary · date 5th</div></div><span class="pill amb">No goal linked</span></div>
+ <div class="alert" style="background:var(--at);margin-top:12px;font-size:14px;align-items:flex-start">${ic('info','color:#B7791F')}<div>₹3,000 a month reaches ₹1,22,707 in 2 years: <b>₹9,593 short</b> of the bike.</div></div>
+ <button class="btn pri" style="margin-top:12px" data-go="1">Link it to a Goal Pod</button></div>
+ <div class="card"><div class="cap">Savings ready to invest</div><div class="big">₹40,000</div><div class="sm">Emergency fund kept separate. A pod starts only after it.</div></div>
+ <div class="card"><div class="cap">How a pod invests</div><div class="sm" style="margin-top:6px">Mostly debt funds, a small equity share that falls as the date nears (20% → 10% → 0%), and liquid funds in the last 2 months.</div>${mixb(80,20)}</div>
+ <div class="disc">Sample screen for this concept. General guidance, not personal advice.</div></div>${nav(6)}`;
+V[7]=()=>`<div class="scr ${dir}">${head('Stocks')}
+ <div class="card" style="margin-top:4px;text-align:center;padding:28px 20px">${ic('bars','width:36px;height:36px;color:var(--mute)')}<h2 style="margin-top:10px">Not part of Goal Pods</h2><div class="sm" style="margin-top:6px">Pods never hold single stocks or F&amp;O. A goal 6–36 months away needs a safe core, not a bet.</div></div>
+ <div class="card"><div class="cap">What pods will not do</div><ul class="s"><li>No stocks or F&amp;O inside a pod</li><li>No all-equity plan for goals under 3 years</li><li>No “guaranteed returns” claims</li><li>No order without your Approve</li></ul></div>
+ <button class="btn sec" style="margin-top:12px" data-tab="8">See my Goal Pods</button></div>${nav(7)}`;
+V[8]=()=>`<div class="scr ${dir}">${head('Goals')}
+ <button class="card" style="width:100%;text-align:left;margin-top:4px" data-go="3"><div class="row sp"><div class="row"><span class="mo" style="width:44px;height:44px;border-radius:12px">Bike</span><div><div style="font-weight:600;font-size:16px">Bike pod</div><div class="sm">₹85,173 of ₹1,32,300 · month ${S.month} of 24</div></div></div><span class="pill ${S.waiting?'amb':'ok'}">${S.waiting?'1 card':'64% ✓'}</span></div>
+ <div class="mix" style="margin-top:12px"><b style="width:64%;background:var(--teal)"></b></div><div class="sm">${inr(S.sip)} / month · Watchtower ${S.waiting?'has a card waiting':'all quiet'}</div></button>
+ <div class="cap" style="margin-top:18px">Add another pod (up to 3)</div>
+ ${[['Trip','Goa with friends'],['Laptop','for work']].map(g=>`<button class="card row sp" style="width:100%;text-align:left" data-go="1"><div class="row"><span class="mo" style="width:44px;height:44px;border-radius:12px;background:#F3F4F6;color:var(--ink2)">${g[0]}</span><div><div style="font-weight:600">${g[0]} pod</div><div class="sm">${g[1]} · say the goal to start</div></div></div><span style="color:var(--teal);font-weight:600;white-space:nowrap">+ Add</span></button>`).join('')}
+ <div class="disc">Demo uses the bike goal for every new chat.</div></div>${nav(8)}`;
+V[9]=()=>`<div class="scr ${dir}">${head('Profile')}
+ <div class="card row" style="margin-top:4px;gap:14px"><div style="width:56px;height:56px;border-radius:28px;background:var(--tt);color:var(--td);display:grid;place-items:center;font-weight:700;font-size:22px">A</div><div><div style="font-weight:600;font-size:17px">Aarav, 23</div><div class="sm">Indore · earns ₹35,000 a month</div></div></div>
+ <div class="card"><div class="cap">Language</div><div class="row" style="gap:8px;margin-top:8px">${['Hinglish','Hindi','English'].map(l=>`<button class="chip ${S.lang==l?'on':''}" data-lang="${l}">${l}</button>`).join('')}</div><div class="sm" style="margin-top:8px">Cards and chat use this language. Voice works in all three.</div></div>
+ <div class="card"><div class="cap">Comfort check</div><div class="row sp" style="margin-top:4px"><div>If the market falls 15%, I would…</div></div><div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">${['Wait it out','Ask first','Sell'].map(l=>`<button class="chip ${S.comfort==l?'on':''}" data-comfort="${l}">${l}</button>`).join('')}</div><div class="sm" style="margin-top:8px">Sets how loudly the pod talks to you in a fall. It never raises the equity cap.</div></div>
+ <div class="card"><div class="cap">Safety</div><div class="row sp" style="margin-top:6px"><span>Ask before any change</span><span class="pill ok">Always on</span></div><div class="row sp" style="margin-top:10px"><span>Undo window</span><span class="sm">24 hours</span></div><div class="row sp" style="margin-top:10px"><span>Emergency fund kept separate</span><span class="pill ok">Yes</span></div></div>
+ <div class="disc">General guidance, not personal advice.</div></div>${nav(9)}`;
+V[10]=()=>`<div class="scr ${dir}">${bar('Pod history')}
+ <div class="card" style="margin-top:4px">${S.log.map((l,i)=>`<div class="row" style="align-items:flex-start;${i?'margin-top:14px':''}"><span class="mo">${l[0]}</span><div><div style="font-weight:600">${l[1]}</div><div class="sm">${l[2]}</div></div></div>`).join('')}</div>
+ <div class="disc">Every card, answer and approval is logged. You can ask “why?” on any of them.</div></div>`;
+/* ---------- demo panel ---------- */
+function drawDemo(){demo.innerHTML=`<button class="fab" data-a="panel" aria-label="Demo controls" title="Demo controls">${ic('flask')}</button>`+(S.panel?`<div class="panel"><div class="row sp"><h3>Demo controls</h3><button class="ico" data-a="panel" aria-label="Close demo controls">${ic('x')}</button></div><div class="sm">For judges: jump anywhere or try a shock.</div>
+ <div class="cap" style="margin-top:14px">Jump to screen</div><div class="g">${['0 Home','1 Goal chat','2 Routes','3 Pod home','4 Decision Card','5 Done','Funds','Stocks','Goals','Profile','History'].map((t,i)=>`<button class="chip ${S.scr==(i>5?i:i)?'on':''}" data-jump="${i}">${t}</button>`).join('')}</div>
+ <div class="cap">Try a shock</div><div class="g">${[['dip','Dip'],['rally','Rally'],['infl','Inflation'],['rate','Rate cut'],['job','Job loss']].map(s=>`<button class="chip ${S.scr==4&&S.shock==s[0]?'on':''}" data-shock="${s[0]}">${s[1]}</button>`).join('')}</div>
+ <button class="ghost" data-a="reset">Reset demo</button></div>`:'')}
+
+function draw(){app.innerHTML=V[S.scr]();drawDemo();const cb=document.getElementById('chatbox');if(cb)cb.scrollTop=cb.scrollHeight;tick();try{window.claude?.hot?.snapshot(()=>({scr:S.scr==1?2:S.scr,month:S.month,sip:S.sip,mix:S.mix,shock:S.shock,waiting:S.waiting,undoEnd:S.undoEnd,lang:S.lang,comfort:S.comfort,log:S.log}))}catch(e){}}
+let cdT;function tick(){clearInterval(cdT);const el=document.getElementById('cd');if(!el)return;const f=()=>{const s=Math.max(0,Math.round((S.undoEnd-Date.now())/1000));el.textContent=`Undo · ${String(Math.floor(s/3600)).padStart(2,'0')}:${String(Math.floor(s%3600/60)).padStart(2,'0')} left`};f();cdT=setInterval(f,1000)}
+
+function shock(k){S.shock=k;if(k=='dip'&&S.scr==3){const b=document.createElement('div');b.className='banner';b.textContent='Market 15% gira · Bike pod';phone.appendChild(b);setTimeout(()=>{b.remove();go(4)},1200)}else{S.scr==4?(dir='',draw()):go(4)}}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go)return go(+d.go);if(d.tab){S.hist=[];return go(+d.tab)}if(d.lang){S.lang=d.lang;toast('Language: '+d.lang);return draw()}if(d.comfort){S.comfort=d.comfort;return draw()}if(d.jump){S.hist=[];return go(+d.jump)}if(d.shock){if(innerWidth<=760)S.panel=false;return shock(d.shock)}
+ if(d.pick){const[k,v]=d.pick.split('|');return pick(k,v)}if(d.route){S.route=+d.route;return draw()}
+ const a=d.a;
+ if(a=='back')return back();if(a=='x'){return go(3,1)}
+ if(a=='mic'){t.classList.add('on');later(()=>{t.classList.remove('on');const f=document.getElementById('fld');if(f){f.textContent='Bike lena hai, 2 saal mein, 1.2 lakh ki';f.style.color='var(--ink)'}},1500);return}
+ if(a=='start'){toast('Pod created · first SIP on 5th');S.hist=[0];return go(3)}
+ if(a=='approve'){const k=SHOCKS[S.shock];S.prev={month:S.month,sip:S.sip,mix:S.mix};S.sip=k.sipAfter;S.mix=k.mixAfter;S.waiting=false;S.undoEnd=Date.now()+86399000;S.log.unshift([S.shock=='dip'?'M18':'Now',SHOCKS[S.shock].h+': approved',SHOCKS[S.shock].sug[0]]);return go(5)}
+ if(a=='notnow'){S.waiting=true;S.log.unshift(['Now',SHOCKS[S.shock].h+': not now','Card kept. Reminder tomorrow.']);toast('Theek hai. Kal phir yaad dilayenge.');return go(3,1)}
+ if(a=='ok'){toast('Noted. Plan time pe hai.');return go(3,1)}
+ if(a=='why'){const k=SHOCKS[S.shock];return sheet(`<h2>Kyun yeh sujhav?</h2>${(S.shock=='dip'?['Bike sirf 6 mahine door hai. Itne kam time mein girawat wapas aaye, zaroori nahi.','Ek saath bechne se nuksaan pakka hota hai, isliye 3 mahine mein dheere.','₹125 extra se aap target par wapas aa jaate ho: ₹1,32,323.']:[...k.sug,'Naya anumaan: '+k.m24+' ('+k.vs+').']).map(x=>`<div class="row" style="align-items:flex-start;margin-top:12px"><span style="color:var(--teal)">${ic('check')}</span><div>${x}</div></div>`).join('')}<div class="sm" style="color:var(--mute);margin:14px 0">Numbers come from the plan's rules engine. The AI only explains them.</div><button class="btn pri" data-a="close">Samajh gaya</button>`)}
+ if(a=='close')return close();
+ if(a=='watch')return sheet(`<h2>Watchtower</h2><div class="sm" style="margin:6px 0 4px">Checks every day. Gaps under 1% wait quietly.</div>${[['Market dip ≥10%','No panic sell. Shows the rupee hit; exits over 2–3 months.'],['Rally or goal funded','At target + 1% buffer, offers to lock gains into debt.'],['Goal price +2 pp','Re-prices the goal; asks for a top-up or new date.'],['Repo move ±25 bp','Re-projects debt returns; acts only past the band.'],['Fund credit event','Downgrade in a held fund: move to an overnight fund.']].map(r=>`<div class="row" style="align-items:flex-start;margin-top:12px"><span class="dot" style="margin-top:6px"></span><div><b style="font-weight:600">${r[0]}</b><div class="sm">${r[1]}</div></div></div>`).join('')}<button class="btn pri" style="margin-top:16px" data-a="close">OK</button>`);
+ if(a=='topod'){S.hist=[0];return go(3,1)}
+ if(a=='undo')return sheet(`<h2>Undo this change?</h2><div class="sm" style="margin:8px 0 16px">Your pod goes back to how it was before you approved.</div><div style="display:grid;gap:8px"><button class="btn pri" data-a="doundo">Yes, undo</button><button class="ghost" data-a="close">Keep it</button></div>`);
+ if(a=='doundo'){close();if(S.prev)Object.assign(S,S.prev);S.undoEnd=0;toast('Change undone');S.hist=[0];return go(3,1)}
+ if(a=='pause')return sheet(`<h2>Pause SIP?</h2><div class="sm" style="margin:8px 0 16px">Up to 3 months, no penalty. We'll show the rupee impact on your bike before anything changes.</div><div style="display:grid;gap:8px"><button class="btn pri" data-a="pauseimpact">Show impact first</button><button class="ghost" data-a="close">Cancel</button></div>`);
+ if(a=='pauseimpact'){close();S.shock='job';return go(4)}
+ if(a=='panel'){S.panel=!S.panel;return drawDemo()}
+ if(a=='reset'){clear();close();msgs.length=0;const p=S.panel;S=fresh();S.panel=p;dir='';return draw()}
+});
+addEventListener('keydown',e=>{if(e.key=='Escape')close()});
+const start=d=>{if(d&&d.scr!=null)Object.assign(S,d);draw()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
